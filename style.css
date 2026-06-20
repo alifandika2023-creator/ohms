@@ -1,0 +1,833 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* ========================= */
+/* LOGIN & REGISTER */
+/* ========================= */
+
+body{
+    background:linear-gradient(135deg,#2e7d32,#4caf50);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    width:400px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    animation:muncul .8s ease;
+}
+
+.login-box h1{
+    text-align:center;
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    text-align:center;
+    color:#666;
+    margin-bottom:20px;
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    transition:.3s;
+}
+
+.login-box input:focus{
+    border-color:#2e7d32;
+    box-shadow:0 0 10px rgba(46,125,50,.3);
+}
+
+.login-box button{
+    width:100%;
+    padding:12px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-box button:hover{
+    background:#1b5e20;
+}
+
+.login-box button:active{
+    transform:scale(.97);
+}
+
+.link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.link a{
+    text-decoration:none;
+    color:#2e7d32;
+    font-weight:bold;
+}
+
+/* ========================= */
+/* DASHBOARD */
+/* ========================= */
+
+body.dashboard-body{
+    background:#f4f6f9;
+    display:block;
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar{
+    background:#2e7d32;
+    padding:18px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo i{
+    font-size:28px;
+}
+
+/* ========================= */
+/* MENU */
+/* ========================= */
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+
+    padding:12px 18px;
+    border-radius:10px;
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:16px;
+    font-weight:500;
+
+    position:relative;
+    overflow:hidden;
+
+    transition:all .3s ease;
+}
+
+/* Efek cahaya bergerak */
+
+.menu a::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(255,255,255,.15);
+    transition:.4s ease;
+}
+
+.menu a:hover::before{
+    left:0;
+}
+
+/* Hover */
+
+.menu a:hover{
+    transform:translateY(-3px);
+    background:rgba(255,255,255,.15);
+}
+
+/* Saat diklik */
+
+.menu a:active{
+    transform:scale(.92);
+}
+
+/* Ikon */
+
+.menu a i{
+    font-size:15px;
+    transition:.3s ease;
+}
+
+/* Ikon bergerak saat hover */
+
+.menu a:hover i{
+    transform:rotate(-10deg) scale(1.2);
+}
+
+/* Menu aktif */
+
+.menu a.active{
+    background:rgba(255,255,255,.25);
+    box-shadow:0 0 15px rgba(255,255,255,.25);
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+    .menu{
+        justify-content:center;
+    }
+
+}
+
+/* ========================= */
+/* MAIN */
+/* ========================= */
+
+.main{
+    padding:40px;
+}
+
+.header{
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:28px;
+    color:#333;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#666;
+    font-size:18px;
+}
+
+/* ========================= */
+/* DASHBOARD CARD */
+/* ========================= */
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    flex:1;
+    min-width:250px;
+
+    background:white;
+    padding:30px;
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card i{
+    font-size:42px;
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.card h2{
+    color:#333;
+    margin-bottom:5px;
+}
+
+.card p{
+    color:#666;
+}
+
+.welcome{
+    margin-top:25px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+/* ========================= */
+/* TABLE */
+/* ========================= */
+
+.table-container{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#2e7d32;
+    color:white;
+    padding:16px;
+    font-size:15px;
+}
+
+table td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+table tr:hover{
+    background:#f5f5f5;
+}
+
+/* ========================= */
+/* SEARCH */
+/* ========================= */
+
+.search-box{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+/* ========================= */
+/* BUTTON */
+/* ========================= */
+
+.btn{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#1b5e20;
+}
+
+.btn-delete{
+    background:#e53935;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.btn-delete:hover{
+    background:#c62828;
+}
+
+/* ========================= */
+/* STATUS */
+/* ========================= */
+
+.status-sehat{
+    background:#4caf50;
+    color:white;
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+.status-perawatan{
+    background:#ff9800;
+    color:white;
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* ========================= */
+/* ANIMATION */
+/* ========================= */
+
+@keyframes muncul{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+    .menu{
+        justify-content:center;
+    }
+
+    .cards{
+        flex-direction:column;
+    }
+
+    .main{
+        padding:20px;
+    }
+
+    .login-box{
+        width:90%;
+    }
+
+}
+.btn-detail{
+    background:#2196f3;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-detail:hover{
+    background:#1976d2;
+    transform:translateY(-2px);
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.5);
+}
+
+.modal-content{
+    background:white;
+    width:450px;
+    max-width:90%;
+    margin:8% auto;
+    padding:25px;
+    border-radius:15px;
+    animation:zoomIn .3s ease;
+}
+
+.close{
+    float:right;
+    font-size:30px;
+    cursor:pointer;
+}
+
+@keyframes zoomIn{
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+.btn-detail{
+    background:#2196f3;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-detail:hover{
+    background:#1976d2;
+    transform:translateY(-2px);
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.5);
+}
+
+.modal-content{
+    background:white;
+    width:500px;
+    max-width:90%;
+    margin:8% auto;
+    padding:25px;
+    border-radius:15px;
+    animation:zoomIn .3s ease;
+}
+
+.close{
+    float:right;
+    font-size:30px;
+    cursor:pointer;
+}
+.menu a.active{
+    background:rgba(255,255,255,.2);
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(255,255,255,.15);
+}
+.foto-orangutan{
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #2e7d32;
+    transition: 0.3s;
+}
+
+.foto-orangutan:hover{
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(46,125,50,0.4);
+}
+.progress-bar{
+    width:100%;
+    height:30px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    width:67%;
+    background:#4caf50;
+    color:white;
+    text-align:center;
+    line-height:30px;
+    font-weight:bold;
+}
+
+.progress-fill.warning{
+    width:33%;
+    background:#ff9800;
+}
+.progress-bar{
+    width:100%;
+    height:30px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    width:67%;
+    background:#4caf50;
+    color:white;
+    text-align:center;
+    line-height:30px;
+    font-weight:bold;
+}
+
+.progress-fill.warning{
+    width:33%;
+    background:#ff9800;
+}
+
+.chart-box{
+    height:320px;
+    display:flex;
+    justify-content:space-around;
+    align-items:flex-end;
+    margin-top:20px;
+}
+
+.bar{
+    width:80px;
+    background:#2e7d32;
+    border-radius:10px 10px 0 0;
+    position:relative;
+    transition:.3s;
+}
+
+.bar:hover{
+    transform:scale(1.05);
+}
+
+.bar span{
+    position:absolute;
+    top:-30px;
+    left:50%;
+    transform:translateX(-50%);
+    font-weight:bold;
+}
+
+.bar p{
+    position:absolute;
+    bottom:-35px;
+    width:100%;
+    text-align:center;
+}
+
+.activity-list{
+    padding-left:25px;
+    line-height:2;
+}
+.activity-list{
+    list-style:none;
+    padding:0;
+}
+
+.activity-list li{
+    padding:15px;
+    margin-bottom:10px;
+    background:#f5f7fa;
+    border-left:5px solid #2e7d32;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.activity-list li:hover{
+    transform:translateX(8px);
+    background:#eef7ee;
+}
+/* ========================= */
+/* RIWAYAT AKTIVITAS */
+/* ========================= */
+
+.activity-list{
+    list-style:none;
+    padding:0;
+}
+
+.activity-list li{
+    background:#f8f9fa;
+    margin-bottom:12px;
+    padding:15px;
+    border-left:5px solid #2e7d32;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.activity-list li:hover{
+    transform:translateX(8px);
+    background:#eef7ee;
+}
+
+/* ========================= */
+/* SEARCH BOX */
+/* ========================= */
+
+.search-box{
+    width:100%;
+    padding:14px;
+    margin-bottom:20px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.search-box:focus{
+    outline:none;
+    border-color:#2e7d32;
+    box-shadow:0 0 10px rgba(46,125,50,0.2);
+}
+.chart-container{
+    margin-top:20px;
+}
+
+.bar{
+    height:45px;
+    margin-bottom:15px;
+    border-radius:10px;
+    color:white;
+    display:flex;
+    align-items:center;
+    padding-left:15px;
+    font-weight:bold;
+}
+
+.sehat{
+    width:80%;
+    background:#4caf50;
+}
+
+.rawat{
+    width:40%;
+    background:#ff9800;
+}
+.notif{
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:10px;
+    font-weight:500;
+}
+
+.warning{
+    background:#fff3cd;
+    color:#856404;
+}
+
+.danger{
+    background:#f8d7da;
+    color:#721c24;
+}
+/* ========================= */
+/* STATISTIK KESEHATAN */
+/* ========================= */
+
+.health-stat{
+    margin-top:15px;
+}
+
+.health-track{
+    width:100%;
+    height:30px;
+    background:#e0e0e0;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.health-fill{
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:bold;
+    border-radius:20px;
+    transition:0.5s;
+}
+
+.sehat-fill{
+    width:67%;
+    background:#4caf50;
+}
+
+.rawat-fill{
+    width:33%;
+    background:#ff9800;
+}
+
+.health-fill:hover{
+    filter:brightness(1.1);
+}
+.orangutan-photo{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    display:block;
+    margin:15px auto;
+    border:4px solid #2e7d32;
+}
+.welcome-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    border-left:6px solid #2e7d32;
+}
+
+.welcome-box h2{
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.welcome-box p{
+    color:#555;
+    line-height:1.7;
+}
+/* Container untuk menyelaraskan teks dan titik indicator */
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #aaaaaa;
+    font-family: sans-serif;
+}
+
+/* Desain Titik Hijau */
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #2ecc71;
+    animation: pulse-animation 1.5s infinite;
+}
+
+/* Efek Animasi Berkedip (Pulse) */
+@keyframes pulse-animation {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.6; }
+}

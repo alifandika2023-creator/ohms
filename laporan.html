@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Laporan Monitoring - OHMS</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="dashboard-body">
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        OHMS
+    </div>
+
+    <div class="menu">
+
+        <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="orangutan.html">
+            <i class="fa-solid fa-paw"></i>
+            Data Orangutan
+        </a>
+
+        <a href="pemeriksaan.html">
+            <i class="fa-solid fa-stethoscope"></i>
+            Pemeriksaan
+        </a>
+
+        <a href="laporan.html" class="active">
+            <i class="fa-solid fa-file-lines"></i>
+            Laporan
+        </a>
+
+        <a href="login.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="header">
+
+        <h1>
+            <i class="fa-solid fa-file-medical"></i>
+            Laporan Monitoring Kesehatan Orangutan
+        </h1>
+
+        <p>
+            Rekapitulasi hasil pemantauan kesehatan orangutan periode Juni 2026.
+        </p>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="cards">
+
+        <div class="card">
+            <i class="fa-solid fa-paw"></i>
+            <h2>6</h2>
+            <p>Total Orangutan</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-heart"></i>
+            <h2>4</h2>
+            <p>Orangutan Sehat</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-kit-medical"></i>
+            <h2>2</h2>
+            <p>Dalam Perawatan</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h2>10 Juni</h2>
+            <p>Laporan Terakhir</p>
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- PROGRESS -->
+
+    <div class="welcome">
+
+        <h2>
+            <i class="fa-solid fa-chart-line"></i>
+            Statistik Kesehatan
+        </h2>
+
+        <br>
+
+        <p>Persentase Orangutan Sehat (67%)</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill">
+                67%
+            </div>
+        </div>
+
+        <br>
+
+        <p>Persentase Orangutan Dalam Perawatan (33%)</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill warning">
+                33%
+            </div>
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- GRAFIK -->
+
+    <div class="welcome">
+
+        <h2>
+            <i class="fa-solid fa-chart-column"></i>
+            Grafik Berat Badan Orangutan
+        </h2>
+
+        <br>
+
+        <div class="chart-box">
+
+            <div class="bar" style="height:65%;">
+                <span>65</span>
+                <p>Krismon</p>
+            </div>
+
+            <div class="bar" style="height:78%;">
+                <span>78</span>
+                <p>Lauser</p>
+            </div>
+
+            <div class="bar" style="height:58%;">
+                <span>58</span>
+                <p>Fahzren</p>
+            </div>
+
+            <div class="bar" style="height:52%;">
+                <span>52</span>
+                <p>Dina</p>
+            </div>
+
+            <div class="bar" style="height:60%;">
+                <span>60</span>
+                <p>Lewis</p>
+            </div>
+
+            <div class="bar" style="height:55%;">
+                <span>55</span>
+                <p>Dek Nong</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- TABEL -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Nama</th>
+                    <th>Tanggal</th>
+                    <th>Berat</th>
+                    <th>Suhu</th>
+                    <th>Status</th>
+                    <th>Catatan</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Krismon</td>
+                    <td>10 Juni 2026</td>
+                    <td>65 Kg</td>
+                    <td>36.8°C</td>
+                    <td><span class="status-sehat">Sehat</span></td>
+                    <td>Kondisi normal</td>
+                </tr>
+
+                <tr>
+                    <td>Lauser</td>
+                    <td>10 Juni 2026</td>
+                    <td>78 Kg</td>
+                    <td>37.0°C</td>
+                    <td><span class="status-sehat">Sehat</span></td>
+                    <td>Aktif dan sehat</td>
+                </tr>
+
+                <tr>
+                    <td>Fahzren</td>
+                    <td>10 Juni 2026</td>
+                    <td>58 Kg</td>
+                    <td>38.2°C</td>
+                    <td><span class="status-perawatan">Perawatan</span></td>
+                    <td>Demam ringan</td>
+                </tr>
+
+                <tr>
+                    <td>Dina</td>
+                    <td>10 Juni 2026</td>
+                    <td>52 Kg</td>
+                    <td>36.9°C</td>
+                    <td><span class="status-sehat">Sehat</span></td>
+                    <td>Kondisi stabil</td>
+                </tr>
+
+                <tr>
+                    <td>Lewis</td>
+                    <td>10 Juni 2026</td>
+                    <td>60 Kg</td>
+                    <td>37.1°C</td>
+                    <td><span class="status-sehat">Sehat</span></td>
+                    <td>Tidak ada keluhan</td>
+                </tr>
+
+                <tr>
+                    <td>Dek Nong</td>
+                    <td>10 Juni 2026</td>
+                    <td>55 Kg</td>
+                    <td>38.0°C</td>
+                    <td><span class="status-perawatan">Perawatan</span></td>
+                    <td>Masih dalam observasi</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <!-- RIWAYAT -->
+
+    <div class="welcome">
+
+        <h2>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Aktivitas Monitoring Terbaru
+        </h2>
+
+        <br>
+
+        <ul class="activity-list">
+
+            <li>Krismon menjalani pemeriksaan rutin pada 10 Juni 2026.</li>
+            <li>Lauser mendapatkan evaluasi kesehatan bulanan.</li>
+            <li>Fahzren mengalami demam ringan dan dalam observasi.</li>
+            <li>Dina menunjukkan kondisi tubuh yang stabil.</li>
+            <li>Lewis aktif dan tidak ditemukan keluhan kesehatan.</li>
+            <li>Dek Nong masih menjalani pemantauan lanjutan.</li>
+
+        </ul>
+
+    </div>
+
+    <br>
+
+    <!-- HABITAT -->
+
+    <div class="welcome">
+
+        <h2>
+            <i class="fa-solid fa-tree"></i>
+            Ringkasan Habitat
+        </h2>
+
+        <br>
+
+        <table>
+
+            <tr>
+                <th>Habitat</th>
+                <th>Jumlah Orangutan</th>
+            </tr>
+
+            <tr>
+                <td>Sumatera</td>
+                <td>4</td>
+            </tr>
+
+            <tr>
+                <td>Kalimantan</td>
+                <td>2</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <!-- KESIMPULAN -->
+
+    <div class="welcome">
+
+        <h2>
+            <i class="fa-solid fa-circle-info"></i>
+            Kesimpulan Monitoring
+        </h2>
+
+        <br>
+
+        <p>
+
+            Berdasarkan hasil monitoring kesehatan terbaru,
+            mayoritas orangutan berada dalam kondisi sehat dan aktif.
+            Sebanyak empat orangutan menunjukkan kondisi kesehatan yang baik,
+            sedangkan dua orangutan masih dalam proses perawatan dan observasi.
+
+        </p>
+
+        <br>
+
+        <button onclick="window.print()" class="btn">
+
+            <i class="fa-solid fa-print"></i>
+            Cetak Laporan
+
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

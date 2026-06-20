@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Orangutan - OHMS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            OHMS
+        </div>
+
+        <div class="menu">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="orangutan.html" class="active">
+                <i class="fa-solid fa-paw"></i>
+                Data Orangutan
+            </a>
+
+            <a href="pemeriksaan.html">
+                <i class="fa-solid fa-stethoscope"></i>
+                Pemeriksaan
+            </a>
+
+            <a href="laporan.html">
+                <i class="fa-solid fa-file-lines"></i>
+                Laporan
+            </a>
+
+            <a href="login.html">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+
+        <div class="header">
+
+            <h1>
+                <i class="fa-solid fa-paw"></i>
+                Data Orangutan
+            </h1>
+
+            <p>
+                Informasi identitas orangutan yang dipantau dalam sistem OHMS.
+            </p>
+
+        </div>
+
+        <!-- Statistik -->
+
+        <div class="cards">
+
+            <div class="card">
+                <i class="fa-solid fa-paw"></i>
+                <h2>6</h2>
+                <p>Total Orangutan</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-heart"></i>
+                <h2>4</h2>
+                <p>Status Sehat</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-kit-medical"></i>
+                <h2>2</h2>
+                <p>Dalam Perawatan</p>
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- Search -->
+
+        <input
+        type="text"
+        class="search-box"
+        placeholder="🔍 Cari nama orangutan...">
+
+        <!-- Tabel -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+    <th>No</th>
+    <th>Foto</th>
+    <th>Nama</th>
+    <th>Jenis Kelamin</th>
+    <th>Umur</th>
+    <th>Habitat</th>
+    <th>Status</th>
+    <th>Detail</th>
+</tr>
+
+                </thead>
+
+               <tbody>
+
+<tr>
+    <td>1</td>
+    <td>
+        <img src="krismon.jpg.webp" class="foto-orangutan" alt="Krismon">
+    </td>
+    <td>Krismon</td>
+    <td>Male</td>
+    <td>10 Tahun</td>
+    <td>Sumatera</td>
+    <td><span class="status-sehat">Aktif</span></td>
+  <td>
+    <button class="btn-detail"
+    onclick="showOrangutan('Krismon','Male','10 Tahun','Sumatera','Aktif','75 Kg','36.5°C')">
+    Detail
+    </button>
+</td>
+</tr>
+
+<tr>
+    <td>2</td>
+    <td>
+        <img src="leuser.jpg.jpg" class="foto-orangutan" alt="Leuser">
+    </td>
+    <td>Leuser</td>
+    <td>Male</td>
+    <td>22 Tahun</td>
+    <td>Sumatera</td>
+    <td><span class="status-sehat">Aktif</span></td>
+    <td>
+        <button class="btn-detail"
+        onclick="showOrangutan('Leuser','Male','22 Tahun','Sumatera','Aktif','85 Kg','36.7°C','leuser.jpg.jpg')">
+        Detail
+        </button>
+    </td>
+</tr>
+
+<tr>
+    <td>3</td>
+    <td>
+        <img src="fahzren.jpg.webp" class="foto-orangutan" alt="Fahzren">
+    </td>
+    <td>Fahzren</td>
+    <td>Male</td>
+    <td>13 Tahun</td>
+    <td>Sumatera</td>
+    <td><span class="status-perawatan">Perawatan</span></td>
+    <td>
+        <button class="btn-detail"
+        onclick="showOrangutan('Fahzren','Male','13 Tahun','Sumatera','Perawatan','70 Kg','37.8°C','fahzren.jpg.webp')">
+        Detail
+        </button>
+    </td>
+</tr>
+
+<tr>
+    <td>4</td>
+    <td>
+        <img src="dina.jpg.webp" class="foto-orangutan" alt="Dina">
+    </td>
+    <td>Dina</td>
+    <td>Female</td>
+    <td>10 Tahun</td>
+    <td>Kalimantan</td>
+    <td><span class="status-sehat">Aktif</span></td>
+    <td>
+        <button class="btn-detail"
+        onclick="showOrangutan('Dina','Female','10 Tahun','Kalimantan','Aktif','60 Kg','36.4°C','dina.jpg.webp')">
+        Detail
+        </button>
+    </td>
+</tr>
+
+<tr>
+    <td>5</td>
+    <td>
+        <img src="lewis.jpg.jpg" class="foto-orangutan" alt="Lewis">
+    </td>
+    <td>Lewis</td>
+    <td>Male</td>
+    <td>10 Tahun</td>
+    <td>Sumatera</td>
+    <td><span class="status-sehat">Aktif</span></td>
+    <td>
+        <button class="btn-detail"
+        onclick="showOrangutan('Lewis','Male','10 Tahun','Sumatera','Aktif','72 Kg','36.6°C','lewis.jpg.jpg')">
+        Detail
+        </button>
+    </td>
+</tr>
+
+<tr>
+    <td>6</td>
+    <td>
+        <img src="deknong.jpg.webp" class="foto-orangutan" alt="Dek Nong">
+    </td>
+    <td>Dek Nong</td>
+    <td>Female</td>
+    <td>19 Tahun</td>
+    <td>Kalimantan</td>
+    <td><span class="status-perawatan">Perawatan</span></td>
+    <td>
+        <button class="btn-detail"
+        onclick="showOrangutan('Dek Nong','Female','19 Tahun','Kalimantan','Perawatan','58 Kg','37.5°C','deknong.jpg.webp')">
+        Detail
+        </button>
+    </td>
+</tr>
+
+</tbody>
+
+<div class="welcome">
+
+    <h2>
+        <i class="fa-solid fa-tree"></i>
+        Informasi Habitat
+    </h2>
+
+    <p>
+        Orangutan yang dipantau dalam sistem OHMS berasal dari
+        habitat Sumatera dan Kalimantan. Monitoring dilakukan
+        secara berkala untuk memastikan kondisi kesehatan,
+        pola makan, aktivitas harian, dan perkembangan fisik
+        setiap individu.
+    </p>
+
+</div>
+
+<div class="welcome">
+
+    <h2>
+        <i class="fa-solid fa-heart-pulse"></i>
+        Ringkasan Kesehatan
+    </h2>
+
+    <ul>
+        <li>4 Orangutan dalam kondisi sehat.</li>
+        <li>2 Orangutan sedang dalam perawatan.</li>
+        <li>Tidak ada kasus darurat bulan ini.</li>
+        <li>Seluruh data diperbarui setiap minggu.</li>
+    </ul>
+
+</div>
+
+<div class="welcome">
+
+    <h2>
+        <i class="fa-solid fa-chart-simple"></i>
+        Progress Monitoring
+    </h2>
+
+    <p>Pemeriksaan Bulanan</p>
+
+    <div class="progress-bar">
+        <div class="progress-fill" style="width:85%">
+            85%
+        </div>
+    </div>
+
+</div>
+
+<div class="welcome">
+
+    <h2>
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        Aktivitas Terbaru
+    </h2>
+
+    <ul>
+        <li>Krismon menjalani pemeriksaan rutin.</li>
+        <li>Lewis mendapat vaksinasi berkala.</li>
+        <li>Dek Nong dalam observasi kesehatan.</li>
+        <li>Fahzren menerima perawatan lanjutan.</li>
+    </ul>
+
+</div>
+
+    <!-- Modal Detail -->
+
+    <div id="orangutanModal" class="modal">
+        <img id="oFoto" src="">
+
+       <div class="modal-content">
+
+    <span class="close"
+    onclick="closeOrangutan()">&times;</span>
+
+    <h2>
+        <i class="fa-solid fa-paw"></i>
+        Detail Orangutan
+    </h2>
+
+    <img id="oFoto"
+    class="orangutan-photo"
+    src=""
+    alt="Foto Orangutan">
+
+    <hr><br>
+
+    <p><b>Nama :</b> <span id="oNama"></span></p>
+
+    <p><b>Jenis Kelamin :</b> <span id="oGender"></span></p>
+
+    <p><b>Umur :</b> <span id="oUmur"></span></p>
+
+    <p><b>Habitat :</b> <span id="oHabitat"></span></p>
+
+    <p><b>Status :</b> <span id="oStatus"></span></p>
+
+    <p><b>Berat Terakhir :</b> <span id="oBerat"></span></p>
+
+    <p><b>Suhu Terakhir :</b> <span id="oSuhu"></span></p>
+
+</div>

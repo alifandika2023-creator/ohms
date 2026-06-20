@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemeriksaan Kesehatan - OHMS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Navbar -->
+    <div class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            OHMS
+        </div>
+
+        <div class="menu">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="orangutan.html">
+                <i class="fa-solid fa-paw"></i>
+                Data Orangutan
+            </a>
+
+            <a href="pemeriksaan.html" class="active">
+                <i class="fa-solid fa-stethoscope"></i>
+                Pemeriksaan
+            </a>
+
+            <a href="laporan.html">
+                <i class="fa-solid fa-file-lines"></i>
+                Laporan
+            </a>
+
+            <a href="login.html">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="header">
+            <h1>
+                <i class="fa-solid fa-stethoscope"></i>
+                Pemeriksaan Kesehatan Orangutan
+            </h1>
+
+            <p>
+                Monitoring kondisi kesehatan berdasarkan hasil pemeriksaan terbaru.
+            </p>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Nama</th>
+                        <th>Berat Badan</th>
+                        <th>Suhu Tubuh</th>
+                        <th>Status</th>
+                        <th>Catatan</th>
+                        <th>Detail</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>10 Juni 2026</td>
+                        <td>Krismon</td>
+                        <td>65 Kg</td>
+                        <td>36.8°C</td>
+                        <td><span class="status-sehat">Sehat</span></td>
+                        <td>Kondisi normal</td>
+                        <td>
+                            <button class="btn-detail"
+                            onclick="showDetail('Krismon','Male','65 Kg','36.8°C','Sehat','Kondisi normal dan aktif')">
+                                Lihat Detail
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>10 Juni 2026</td>
+                        <td>Lauser</td>
+                        <td>78 Kg</td>
+                        <td>37.0°C</td>
+                        <td><span class="status-sehat">Sehat</span></td>
+                        <td>Aktif dan sehat</td>
+                        <td>
+                            <button class="btn-detail"
+                            onclick="showDetail('Lauser','Male','78 Kg','37.0°C','Sehat','Aktif dan sehat')">
+                                Lihat Detail
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>10 Juni 2026</td>
+                        <td>Fahzren</td>
+                        <td>58 Kg</td>
+                        <td>38.2°C</td>
+                        <td><span class="status-perawatan">Perawatan</span></td>
+                        <td>Demam ringan</td>
+                        <td>
+                            <button class="btn-detail"
+                            onclick="showDetail('Fahzren','Male','58 Kg','38.2°C','Perawatan','Demam ringan dan sedang dipantau')">
+                                Lihat Detail
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>10 Juni 2026</td>
+                        <td>Dina</td>
+                        <td>52 Kg</td>
+                        <td>36.9°C</td>
+                        <td><span class="status-sehat">Sehat</span></td>
+                        <td>Kondisi stabil</td>
+                        <td>
+                            <button class="btn-detail"
+                            onclick="showDetail('Dina','Female','52 Kg','36.9°C','Sehat','Kondisi stabil')">
+                                Lihat Detail
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>10 Juni 2026</td>
+                        <td>Lewis</td>
+                        <td>60 Kg</td>
+                        <td>37.1°C</td>
+                        <td><span class="status-sehat">Sehat</span></td>
+                        <td>Tidak ada keluhan</td>
+                        <td>
+                            <button class="btn-detail"
+                            onclick="showDetail('Lewis','Male','60 Kg','37.1°C','Sehat','Tidak ada keluhan kesehatan')">
+                                Lihat Detail
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>10 Juni 2026</td>
+                        <td>Dek Nong</td>
+                        <td>55 Kg</td>
+                        <td>38.0°C</td>
+                        <td><span class="status-perawatan">Perawatan</span></td>
+                        <td>Observasi</td>
+                        <td>
+                            <button class="btn-detail"
+                            onclick="showDetail('Dek Nong','Female','55 Kg','38.0°C','Perawatan','Masih dalam observasi dokter')">
+                                Lihat Detail
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Modal Detail -->
+    <div id="detailModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <h2 id="namaOrangutan"></h2>
+
+            <p><b>Jenis Kelamin :</b> <span id="jk"></span></p>
+            <p><b>Berat Badan :</b> <span id="bb"></span></p>
+            <p><b>Suhu Tubuh :</b> <span id="suhu"></span></p>
+            <p><b>Status :</b> <span id="status"></span></p>
+            <p><b>Catatan Dokter :</b> <span id="catatan"></span></p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+<div class="cards">
+
+    <div class="card">
+        <i class="fa-solid fa-stethoscope"></i>
+        <h2>6</h2>
+        <p>Total Pemeriksaan</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-heart"></i>
+        <h2>4</h2>
+        <p>Orangutan Sehat</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-kit-medical"></i>
+        <h2>2</h2>
+        <p>Dalam Perawatan</p>
+    </div>
+
+</div>
+
+<br>
+<div class="welcome">
+
+    <h2>
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        Riwayat Aktivitas
+    </h2>
+
+    <br>
+
+    <ul class="activity-list">
+
+        <li>🩺 Krismon diperiksa pada 10 Juni 2026</li>
+
+        <li>💊 Fahzren mendapatkan pengobatan demam ringan</li>
+
+        <li>❤️ Lewis dinyatakan sehat</li>
+
+        <li>📋 Dek Nong masih dalam observasi dokter</li>
+
+        <li>🦧 Dina menjalani pemeriksaan rutin bulanan</li>
+
+    </ul>
+
+</div>
+<div class="welcome">
+
+    <h2>
+        <i class="fa-solid fa-calendar-days"></i>
+        Jadwal Pemeriksaan Berikutnya
+    </h2>
+
+    <br>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Nama</th>
+                <th>Tanggal</th>
+                <th>Dokter</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>Krismon</td>
+                <td>15 Juni 2026</td>
+                <td>Dr. Alif</td>
+            </tr>
+
+            <tr>
+                <td>Fahzren</td>
+                <td>12 Juni 2026</td>
+                <td>Dr. Zhafran</td>
+            </tr>
+
+            <tr>
+                <td>Dek Nong</td>
+                <td>12 Juni 2026</td>
+                <td>Dr. Dimas</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+<div class="welcome">
+
+    <h2>
+        <i class="fa-solid fa-chart-column"></i>
+        Statistik Kesehatan
+    </h2>
+
+    <br>
+
+    <div class="health-stat">
+
+        <p>Orangutan Sehat (4)</p>
+
+        <div class="health-track">
+            <div class="health-fill sehat-fill">67%</div>
+        </div>
+
+        <br>
+
+        <p>Dalam Perawatan (2)</p>
+
+        <div class="health-track">
+            <div class="health-fill rawat-fill">33%</div>
+        </div>
+
+    </div>
+
+</div>
+<div class="welcome">
+
+    <h2>
+        <i class="fa-solid fa-bell"></i>
+        Notifikasi
+    </h2>
+
+    <br>
+
+    <div class="notif warning">
+        ⚠ Fahzren memerlukan pemeriksaan ulang dalam 2 hari.
+    </div>
+
+    <div class="notif danger">
+        🚨 Dek Nong masih dalam masa observasi dokter.
+    </div>
+
+</div>
+<div class="welcome">
+
+    <h2>
+        <i class="fa-solid fa-clipboard-list"></i>
+        Ringkasan Kondisi
+    </h2>
+
+    <br>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Nama</th>
+                <th>Kondisi</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>Krismon</td>
+                <td>Aktif dan sehat</td>
+            </tr>
+
+            <tr>
+                <td>Lauser</td>
+                <td>Tidak ada keluhan</td>
+            </tr>
+
+            <tr>
+                <td>Fahzren</td>
+                <td>Demam ringan, dalam perawatan</td>
+            </tr>
+
+            <tr>
+                <td>Dina</td>
+                <td>Kondisi stabil</td>
+            </tr>
+
+            <tr>
+                <td>Lewis</td>
+                <td>Sehat dan aktif</td>
+            </tr>
+
+            <tr>
+                <td>Dek Nong</td>
+                <td>Masih observasi dokter</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
